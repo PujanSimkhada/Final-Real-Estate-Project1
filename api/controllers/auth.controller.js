@@ -13,7 +13,7 @@ export const register = async (req, res) => {
     console.log(hashedPassword);
 
     // CREATE A NEW USER AND SAVE TO DB
-    const newUser = await prisma.user.create({
+    const newUser = await prisma.User.create({
       data: {
         username,
         email,
@@ -36,7 +36,7 @@ export const login = async (req, res) => {
   try {
     // CHECK IF THE USER EXISTS
 
-    const user = await prisma.user.findUnique({
+    const user = await prisma.User.findUnique({
       where: { username },
     });
 
@@ -49,9 +49,9 @@ export const login = async (req, res) => {
     if (!isPasswordValid)
       return res.status(400).json({ message: "Invalid Credentials!" });
 
-    // GENERATE COOKIE TOKEN AND SEND TO THE USER
+    //GENERATE COOKIE TOKEN AND SEND TO THE USER
 
-    // res.setHeader("Set-Cookie", "test=" + "myValue").json("success")
+    //res.setHeader("Set-Cookie", "test=" + "myValue").json("success")
     const age = 1000 * 60 * 60 * 24 * 7;
 
     const token = jwt.sign(
@@ -66,7 +66,8 @@ export const login = async (req, res) => {
     const { password: userPassword, ...userInfo } = user;
 
     res
-      .cookie("token", token, {
+    cookie("token", token, {
+    
         httpOnly: true,
         // secure:true,
         maxAge: age,
